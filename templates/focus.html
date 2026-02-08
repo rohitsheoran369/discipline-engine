@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Focus Lock</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+</head>
+<body>
+
+<div class="container">
+
+<div id="setup" class="card fade-in">
+    <h1>FOCUS LOCK ENABLED</h1>
+    <p class="subtitle">Distractions are violations</p>
+
+    <input id="username" placeholder="USERNAME">
+    <input id="duration" type="number" placeholder="DURATION (MINUTES)">
+    <input id="lectureUrl" placeholder="YOUTUBE LECTURE LINK">
+
+    <label class="subtitle">
+        <input type="checkbox" id="musicToggle">
+        ENABLE FOCUS MUSIC
+    </label>
+
+    <button onclick="startSession()">INITIATE SESSION</button>
+    <button onclick="location.href='/'">⬅ HOME</button>
+</div>
+
+<div id="session" class="card hidden fade-in">
+    <iframe
+        id="lectureFrame"
+        allow="autoplay; encrypted-media; fullscreen"
+        allowfullscreen>
+    </iframe>
+
+    <div id="timer">00:00</div>
+    <div id="violations">Violations: 0</div>
+</div>
+
+<div id="end" class="card hidden fade-in">
+    <h1>SESSION SURVIVED</h1>
+    <p class="subtitle">Discipline maintained</p>
+
+    <button onclick="location.href='/leaderboard-page'">VIEW LEADERBOARD</button>
+    <button onclick="location.href='/'">HOME</button>
+</div>
+
+</div>
+
+<audio id="focusMusic" loop>
+    <source src="{{ url_for('static', filename='music/focus.mp3') }}">
+</audio>
+
+<script src="{{ url_for('static', filename='focus.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap");
+
+:root {
+    --neon: #00ff88;
+    --danger: #ff0033;
+    --bg: #020202;
+    --panel: #060606;
+}
+
+/* ---------- GLOBAL ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #050505, #000);
+    font-family: "Share Tech Mono", monospace;
+    color: var(--neon);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ---------- SCANLINES ---------- */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.02),
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+    width: 92%;
+    max-width: 420px;
+}
+
+/* ---------- CARD ---------- */
+.card {
+    background: linear-gradient(180deg, #050505, #000);
+    border: 1px solid var(--neon);
+    padding: 22px;
+    box-shadow:
+        0 0 25px rgba(0,255,136,0.25),
+        inset 0 0 20px rgba(0,255,136,0.05);
+    position: relative;
+}
+
+/* ---------- GLITCH BORDER ---------- */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px dashed rgba(0,255,136,0.2);
+    pointer-events: none;
+}
+
+/* ---------- TEXT ---------- */
+h1 {
+    letter-spacing: 3px;
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 18px;
+}
+
+/* ---------- INPUTS ---------- */
+input {
+    width: 100%;
+    background: #020202;
+    border: 1px solid rgba(0,255,136,0.4);
+    color: var(--neon);
+    padding: 12px;
+    margin: 8px 0;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--neon);
+    box-shadow: 0 0 10px rgba(0,255,136,0.4);
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: transparent;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: var(--neon);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon);
+}
+
+/* ---------- TIMER ---------- */
+#timer {
+    font-size: 72px;
+    letter-spacing: 4px;
+    text-shadow:
+        0 0 20px var(--neon),
+        0 0 40px rgba(0,255,136,0.4);
+}
+
+/* ---------- WARNINGS ---------- */
+#violations {
+    margin-top: 10px;
+    color: var(--danger);
+    text-shadow: 0 0 10px var(--danger);
+}
+
+/* ---------- IFRAME ---------- */
+iframe {
+    width: 100%;
+    height: 220px;
+    border: 1px solid var(--neon);
+    margin-bottom: 12px;
+    box-shadow: 0 0 20px rgba(0,255,136,0.25);
+}
+
+/* ---------- LEADERBOARD ---------- */
+.leaderboard-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    border-bottom: 1px dashed rgba(0,255,136,0.25);
+}
+
+/* ---------- HIDDEN ---------- */
+.hidden {
+    display: none;
+}
+
+/* ---------- FADE ---------- */
+.fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+    #timer {
+        font-size: 56px;
+    }
+    iframe {
+        height: 180px;
+    }
+}
+
